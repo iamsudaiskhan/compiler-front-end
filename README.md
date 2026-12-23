@@ -51,7 +51,7 @@ flowchart LR
     G[Grammar] --> F[FIRST and FOLLOW] --> T[LL1 table] --> R
 ```
 
-- **Lexer.** A table says which state each character leads to. The lexer moves until there is no next state, so `<=` is one token and `whiles` is not a keyword.
+- **Lexer.** A table says which state each character leads to. The lexer moves until there is no next state, so `whiles` is a name and not the keyword `while`. Operators such as `<=` are matched first.
 - **FIRST and FOLLOW.** Sets grow until a full pass changes nothing. Plain recursion never ends on a rule like `E -> E + T`; this does.
 - **Table.** If two rules want the same cell, the grammar is not LL(1), and both rules are printed.
 - **Parser.** It uses the table and a stack, not recursion.
