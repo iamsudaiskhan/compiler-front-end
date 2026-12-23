@@ -1,0 +1,6 @@
+# The usual textbook grammar for sums and products
+E -> T E'
+E' -> + T E' | ε
+T -> F T'
+T' -> * F T' | ε
+F -> ( E ) | id

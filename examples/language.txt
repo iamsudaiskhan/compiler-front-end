@@ -1,0 +1,16 @@
+# A small language: variables, sums, comparisons, if, while, break and print
+Program -> Statement Program | ε
+Statement -> ID Assign | if ( Or ) Block | while ( Or ) Block | break | print ( Or )
+Assign -> = Or | ε
+Block -> { Program }
+Or -> And Or'
+Or' -> || And Or' | ε
+And -> Compare And'
+And' -> && Compare And' | ε
+Compare -> Sum Compare'
+Compare' -> == Sum | != Sum | < Sum | <= Sum | > Sum | >= Sum | ε
+Sum -> Product Sum'
+Sum' -> + Product Sum' | - Product Sum' | ε
+Product -> Value Product'
+Product' -> * Value Product' | / Value Product' | ε
+Value -> ID | NUMBER | ( Or )
